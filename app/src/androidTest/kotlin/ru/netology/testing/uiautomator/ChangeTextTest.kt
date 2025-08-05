@@ -116,6 +116,7 @@ class ChangeTextTest {
         val packageName = MODEL_PACKAGE
         waitForPackage(packageName)
 
+        device.wait(Until.hasObject(By.res(packageName, "textToBeChanged")), TIMEOUT)
         val textView = device.findObject(By.res(packageName, "textToBeChanged"))
         val originalText = textView.text
 
@@ -123,6 +124,7 @@ class ChangeTextTest {
         device.findObject(By.res(packageName, "userInput")).text = "   "
         device.findObject(By.res(packageName, "buttonChange")).click()
 
+        device.wait(Until.hasObject(By.res(packageName, "textToBeChanged")), TIMEOUT)
         val resultText = device.findObject(By.res(packageName, "textToBeChanged")).text
         assertEquals("Text should remain unchanged for whitespace input", originalText, resultText)
     }
